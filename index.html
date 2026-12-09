@@ -173,17 +173,17 @@ function buildWorld(){
 buildWorld();
 
 const traffic = [];
-const VKINDS = ['tuk','moto','tuk','moto','tuk','micro','moto','tuk','moto','car','tuk','truck','moto'];
+const VKINDS = ['tuk','moto','tuk','moto','micro','tuk','moto','car','tuk','moto','tuk','truck'];
 function buildTraffic(){
   traffic.length = 0;
-  let s = 40, i = 0;
+  let s = 60, i = 0;
   while (s < TOTAL - 30){
     const r = rnd(s*3.31 + i*7.13), r2 = rnd(s*5.77 + i*2.9), r3 = rnd(s*9.13 + i*5.5);
-    const kind = VKINDS[Math.floor(r*VKINDS.length) % VKINDS.length];
+    const kind = VKINDS[i % VKINDS.length];
     const dir = r2 > 0.58 ? -1 : 1;
     const v = dir > 0 ? (4.2 + r3*4.5) : -(8 + r3*7);
     traffic.push({s: s, off: dir>0 ? 1.55 + r3*0.5 : -1.75, kind, v, dir});
-    s += 18 + r*55; i++;
+    s += 120 + r*260; i++;
   }
 }
 buildTraffic();
@@ -833,7 +833,7 @@ function update(dt){
   // fast bikes coming up behind and overtaking close
   flyerT -= dt;
   if (flyerT <= 0 && speed > 4){
-    flyerT = 9 + Math.random()*9;
+    flyerT = 13 + Math.random()*13;
     flyers.push({s: camS - 26, off: 2.3, v: speed + 9 + Math.random()*7, t: 0});
   }
   for (const f of flyers){
@@ -913,4 +913,4 @@ document.getElementById('go').addEventListener('click', ()=>{
 });
 </script>
 </body>
-</html>
+                </html>
