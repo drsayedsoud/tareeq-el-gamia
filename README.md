@@ -1,8 +1,7 @@
-# طريق البيت للجامع
+# tareeq-el-gamia
 
-نموذج أولي للعبة قيادة على مسار حقيقي: أول ١.٠٦ كم من البيت لحد الجامع.
+Prototype car game on the real home-to-mosque road (1.06 km).
 
-- الفريمات مأخوذة من فيديو الطريق نفسه (فريم كل ثانية) على طول ١٠٦٠ متر.
-- الأسفلت تحت الكاميرا مأخوذ من نفس الفيديو، بمنظور وحركة، ومطابق للون الطريق في الفريم.
-- الشوط بيخلص عند الجامع. امتداد الطريق بعد الجامع ناحية العيادة في نسخة لاحقة.
-- اللعبة ملف HTML واحد مع ملفات بيانات الفريمات (bd0.js … bd3.js)، من غير أي مكتبات خارجية، وبتشتغل من غير إنترنت بعد التحميل.
+Everything is in one file: `index.html`. The real footage frames, the near-road
+asphalt texture and the icons are inlined, so the page needs no other files and
+works offline. Open it in any browser and tap start to drive.
